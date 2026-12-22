@@ -77,7 +77,7 @@ answered. Reactions are already ignored; if this skews scores, add a rule in
    ```
 2. **Onboard each agent's number** with your provider's Coexistence signup, then note
    the number's `phone_number_id`.
-3. **Add each agent**
+3. **Add each agent**: easiest on `/dashboard/agents` (a number also appears there by itself after its first message). Or from a terminal:
    ```bash
    npm run agents:add -- --name "Sara El Amrani" --email sara@your-site.com \
      --phone-number-id 123456789012345 --display-phone 212600000001 \

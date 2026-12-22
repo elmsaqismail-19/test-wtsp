@@ -6,6 +6,7 @@ const num = (v: string | undefined, d: number) => (v && !Number.isNaN(Number(v))
 export const config = {
   verifyToken: process.env.WHATSAPP_VERIFY_TOKEN ?? "",
   appSecret: process.env.WHATSAPP_APP_SECRET ?? "",
+  webhookToken: process.env.WEBHOOK_TOKEN ?? "",
   cronSecret: process.env.CRON_SECRET ?? "",
   reportTimezone: process.env.REPORT_TIMEZONE ?? "Africa/Casablanca",
   appUrl: process.env.APP_URL ?? "http://localhost:3000",

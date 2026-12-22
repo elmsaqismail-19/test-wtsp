@@ -62,7 +62,7 @@ export async function runDailyReport(opts: { date?: string; sendEmails?: boolean
     });
 
     let emailed = false;
-    if (sendEmails && (metrics.requests > 0 || config.emailAgentsWithNoChats)) {
+    if (sendEmails && agent.email && (metrics.requests > 0 || config.emailAgentsWithNoChats)) {
       try {
         emailed = await sendEmail(agent.email, agentDailyEmail({
           agentName: agent.name,
@@ -110,7 +110,7 @@ export async function sendWaitingReminders(now = new Date()) {
   let sent = 0;
   for (const agent of agents) {
     const overdue = (await waitingNow(agent, now)).filter((r) => r.waitSeconds >= config.reminderAfterMinutes * 60);
-    if (!overdue.length) continue;
+    if (!overdue.length || !agent.email) continue;
 
     const already = await prisma.reminder.findMany({
       where: { agentId: agent.id, receivedAt: { in: overdue.map((r) => r.receivedAt) } },

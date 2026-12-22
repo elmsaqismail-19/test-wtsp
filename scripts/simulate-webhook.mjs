@@ -24,6 +24,7 @@ const change = kind === "reply"
 
 const body = JSON.stringify({ object: "whatsapp_business_account", entry: [{ id: "TEST_WABA", changes: [change] }] });
 const headers = { "content-type": "application/json" };
+if (process.env.WEBHOOK_TOKEN) headers["x-webhook-token"] = process.env.WEBHOOK_TOKEN;
 if (process.env.WHATSAPP_APP_SECRET) {
   headers["x-hub-signature-256"] = "sha256=" + crypto.createHmac("sha256", process.env.WHATSAPP_APP_SECRET).update(body).digest("hex");
 }

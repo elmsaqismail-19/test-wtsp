@@ -103,7 +103,7 @@ export default function DashboardView({ data }: { data: DashboardData }) {
       <header className="top">
         <div>
           <h1>WhatsApp response tracking</h1>
-          <p className="muted">How fast each agent answers customers. Times count working hours only.</p>
+          <p className="muted">How fast each agent answers customers. Times count working hours only. <a href="/dashboard/agents">Manage agents</a></p>
         </div>
         <nav className="date-nav" aria-label="Choose day">
           <a href={`?date=${data.prevDate}`} aria-label="Previous day">←</a>
@@ -161,7 +161,7 @@ export default function DashboardView({ data }: { data: DashboardData }) {
             </thead>
             <tbody>
               {sorted.length === 0 && (
-                <tr><td colSpan={10} className="muted">No agents yet. Add one with <code>npm run agents:add</code>, or load demo data with <code>/api/dev/demo?key=…&amp;action=seed</code>.</td></tr>
+                <tr><td colSpan={10} className="muted">No agents yet. Agents appear by themselves when a connected number gets its first message, or add one on <a href="/dashboard/agents">Manage agents</a>.</td></tr>
               )}
               {sorted.map((a) => (
                 <tr key={a.id}>

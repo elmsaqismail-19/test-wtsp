@@ -71,3 +71,14 @@ tr:last-child td { border-bottom: 0; }
 .spark-line { stroke: var(--accent); }
 .spark-dot { fill: var(--accent); stroke: var(--surface-1); stroke-width: 2; }
 footer { margin-top: 8px; }
+.agent-form { border-top: 1px solid var(--border); padding: 12px 0; }
+.agent-form:first-of-type { border-top: 0; }
+.agent-form.needs-setup { background: color-mix(in srgb, var(--warning) 10%, transparent); margin: 0 -16px; padding: 12px 16px; }
+.setup-note { margin: 0 0 8px; font-weight: 600; color: var(--warning-text); }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 12px; }
+.fields label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-secondary); }
+.fields input { height: 32px; border: 1px solid var(--border); border-radius: 6px; padding: 0 8px; background: var(--surface-1); color: var(--text-primary); font: inherit; }
+.fields input[readonly] { color: var(--text-secondary); }
+.fields-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 10px; }
+.check { display: inline-flex; align-items: center; gap: 4px; }
+.fields-row button { margin-left: auto; height: 32px; padding: 0 16px; border: 0; border-radius: 6px; background: var(--accent); color: #fff; font: inherit; cursor: pointer; }
