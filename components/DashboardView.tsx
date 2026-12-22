@@ -160,6 +160,9 @@ export default function DashboardView({ data }: { data: DashboardData }) {
               </tr>
             </thead>
             <tbody>
+              {sorted.length === 0 && (
+                <tr><td colSpan={10} className="muted">No agents yet. Add one with <code>npm run agents:add</code>, or load demo data with <code>/api/dev/demo?key=…&amp;action=seed</code>.</td></tr>
+              )}
               {sorted.map((a) => (
                 <tr key={a.id}>
                   <td><div className="agent">{a.name}</div>{a.displayPhone && <div className="muted small">+{a.displayPhone}</div>}</td>
@@ -182,7 +185,7 @@ export default function DashboardView({ data }: { data: DashboardData }) {
       <section className="card">
         <h2>Chats that need attention on {date}</h2>
         {data.attention.length === 0 ? (
-          <p className="muted">Every chat on this day was answered on time.</p>
+          <p className="muted">{team.requests === 0 ? "No customer chats on this day." : "Every chat on this day was answered on time."}</p>
         ) : (
           <table>
             <thead><tr><th>Agent</th><th>Customer</th><th>Wrote at</th><th>Outcome</th><th className="num">Wait (working time)</th></tr></thead>
