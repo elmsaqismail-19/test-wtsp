@@ -1,0 +1,33 @@
+{
+  "name": "whatsapp-agent-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "vercel-build": "prisma generate && prisma db push --skip-generate && next build",
+    "postinstall": "prisma generate",
+    "start": "next start",
+    "db:push": "prisma db push",
+    "agents:add": "tsx scripts/add-agent.ts",
+    "report": "tsx scripts/run-report.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "preview": "tsx --tsconfig tsconfig.scripts.json scripts/preview.tsx"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.16.0",
+    "next": "^15.5.0",
+    "nodemailer": "^7.0.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/nodemailer": "^7.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "prisma": "^6.16.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

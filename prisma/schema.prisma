@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// One row per agent. Each agent's WhatsApp number is onboarded to the Cloud API
+/// (Coexistence), which gives it a phone_number_id that appears in every webhook.
+model Agent {
+  id            String        @id @default(cuid())
+  name          String
+  email         String
+  phoneNumberId String        @unique
+  displayPhone  String?
+  timezone      String        @default("Africa/Casablanca")
+  workDays      String        @default("1,2,3,4,5,6") // 0 = Sunday … 6 = Saturday
+  workStart     String        @default("09:00")
+  workEnd       String        @default("18:00")
+  active        Boolean       @default(true)
+  createdAt     DateTime      @default(now())
+  messages      Message[]
+  reports       DailyReport[]
+  reminders     Reminder[]
+}
+
+/// Only metadata is stored (no message text): who, when, which direction.
+model Message {
+  id           String   @id // wamid from WhatsApp
+  agentId      String
+  agent        Agent    @relation(fields: [agentId], references: [id])
+  customer     String // customer number, digits only
+  customerName String?
+  direction    String // "in" (customer → agent) or "out" (agent → customer)
+  source       String // "customer", "app" (Business app on the phone) or "api"
+  type         String
+  timestamp    DateTime
+  createdAt    DateTime @default(now())
+
+  @@index([agentId, timestamp])
+  @@index([agentId, customer, timestamp])
+}
+
+model DailyReport {
+  id                 String    @id @default(cuid())
+  agentId            String
+  agent              Agent     @relation(fields: [agentId], references: [id])
+  date               String // "YYYY-MM-DD" in the agent's time zone
+  requests           Int
+  scored             Int
+  onTime             Int
+  late               Int
+  unanswered         Int
+  pending            Int
+  medianReplySeconds Float?
+  avgReplySeconds    Float?
+  responseScore      Int?
+  availabilityScore  Int?
+  details            Json // late and unanswered chats, for the email and dashboard
+  emailedAt          DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@unique([agentId, date])
+  @@index([date])
+}
+
+/// Prevents sending the same "customer waiting" reminder twice.
+model Reminder {
+  id         String   @id @default(cuid())
+  agentId    String
+  agent      Agent    @relation(fields: [agentId], references: [id])
+  customer   String
+  receivedAt DateTime
+  sentAt     DateTime @default(now())
+
+  @@unique([agentId, customer, receivedAt])
+}

@@ -1,0 +1,73 @@
+:root {
+  --surface-0: #f4f4f4;
+  --surface-1: #ffffff;
+  --border: #e5e5e5;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --accent: #257de0;
+  --meter-track: #e8eef7;
+  --good: #0aac23;
+  --good-text: #006c10;
+  --warning: #fbb315;
+  --warning-text: #8a5a00;
+  --critical: #dc3c3d;
+  --critical-text: #b42324;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface-0: #111111;
+    --surface-1: #191919;
+    --border: #2e2e2e;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --accent: #338ced;
+    --meter-track: #26313f;
+    --good-text: #4fd264;
+    --warning-text: #fbb315;
+    --critical-text: #f07a7a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); }
+.page { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+h2 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+.muted { color: var(--text-secondary); }
+.small { font-size: 12px; }
+.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.top p { margin: 0; }
+.date-nav { display: flex; align-items: center; gap: 8px; }
+.date-nav a, .date-nav .disabled { display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-1); text-decoration: none; color: var(--text-primary); }
+.date-nav .disabled { color: var(--text-secondary); opacity: .5; }
+.date-nav form { display: flex; gap: 6px; }
+.date-nav input, .date-nav button { height: 32px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-1); color: var(--text-primary); padding: 0 8px; font: inherit; }
+.date-nav button { cursor: pointer; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.tile, .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; }
+.tile { padding: 14px 16px; }
+.tile-label { color: var(--text-secondary); font-size: 12px; }
+.tile-value { font-size: 26px; font-weight: 650; margin: 2px 0; font-variant-numeric: tabular-nums; }
+.tile-note { color: var(--text-secondary); font-size: 12px; }
+.card { padding: 16px; margin-bottom: 16px; }
+.count { background: var(--critical); color: #fff; border-radius: 10px; padding: 0 8px; font-size: 12px; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-weight: 500; font-size: 12px; color: var(--text-secondary); padding: 6px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+td { padding: 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.agent { font-weight: 600; }
+.meter-cell { display: flex; align-items: center; gap: 8px; min-width: 140px; }
+.meter-value { width: 28px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.meter { flex: 1; height: 8px; background: var(--meter-track); border-radius: 4px; overflow: hidden; }
+.meter-fill { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+.status { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-weight: 500; }
+.status-icon { display: inline-flex; width: 16px; height: 16px; border-radius: 50%; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: #fff; }
+.status.good { color: var(--good-text); } .status.good .status-icon { background: var(--good); }
+.status.warning { color: var(--warning-text); } .status.warning .status-icon { background: var(--warning); color: #191919; }
+.status.critical { color: var(--critical-text); } .status.critical .status-icon { background: var(--critical); }
+.status.none { color: var(--text-secondary); } .status.none .status-icon { background: var(--border); color: var(--text-secondary); }
+.spark-line { stroke: var(--accent); }
+.spark-dot { fill: var(--accent); stroke: var(--surface-1); stroke-width: 2; }
+footer { margin-top: 8px; }
